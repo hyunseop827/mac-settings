@@ -15,11 +15,14 @@ AI 앱은 넣지 않습니다.
 
 - [Rectangle](https://rectangleapp.com) - 창 정리. 설정은 `configs/macos/defaults.sh`
 - [Shottr](https://shottr.cc) - 스크린샷
+- [Finder Presets](https://github.com/hyunseop827/finder-presets/releases/latest) - Finder 정렬 프리셋 (직접 만든 앱). 임시 서명이라 처음 열 때 '그래도 열기' 필요
 - [Menu Pulse](https://github.com/hyunseop827/menu-pulse/releases/latest) - 메뉴 막대 모니터 (직접 만든 앱). 임시 서명이라 처음 열 때 '그래도 열기' 필요
 
 ## 일반
 
 - [Google Chrome](https://www.google.com/chrome/)
+- [Brave Browser](https://brave.com)
+- [Microsoft Teams](https://www.microsoft.com/microsoft-teams/download-app)
 - [Notion](https://www.notion.com/desktop)
 - [Spotify](https://www.spotify.com/download/)
 - KakaoTalk - App Store

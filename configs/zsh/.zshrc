@@ -55,3 +55,4 @@ awake() {
     pmset -a disablesleep 0 && echo "Sleep restored."
   ' sh $((h*3600)) "$h hour$s"
 }
+export PATH="$HOME/.local/bin:$PATH"

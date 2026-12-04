@@ -42,6 +42,7 @@
 | `configs/vim/.vimrc` | vim |
 | `configs/vscode/` | VS Code 설정, 확장 목록 |
 | `configs/git/.gitconfig` | git |
+| `configs/claude/settings.json` | Claude Code (모델, 테마, 커밋 서명 끔) |
 | `agents/AGENTS.md` | 에이전트로 앱을 개발·배포할 때 쓰는 규칙 원본 |
 
 `awake`는 뚜껑을 닫아도 맥이 잠들지 않게 합니다. `awake`는 8시간, `awake 10`은 10시간 유지하고 Ctrl+C로 끝냅니다.

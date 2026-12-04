@@ -24,6 +24,7 @@ put starship/starship.toml "$HOME/.config/starship.toml"
 put fastfetch/config.jsonc "$HOME/.config/fastfetch/config.jsonc"
 put ghostty/config.ghostty "$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
 put vscode/settings.json "$HOME/Library/Application Support/Code/User/settings.json"
+put claude/settings.json "$HOME/.claude/settings.json"
 
 echo "==> VS Code 확장"
 code=$(command -v code || echo "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code")
