@@ -33,7 +33,7 @@ if [[ -x $code ]]; then
     "$code" --install-extension "$ext" >/dev/null && echo "  $ext"
   done < vscode/extensions.txt
 else
-  echo "  VS Code가 없어 건너뜀 (configs/apps.md 보고 설치한 뒤 다시 실행)"
+  echo "  VS Code가 없어 건너뜀 (brew bundle이 visual-studio-code를 설치했는지 확인한 뒤 다시 실행)"
 fi
 
 echo "==> Java (jenv)"
