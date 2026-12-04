@@ -6,7 +6,7 @@
 
 ## 설치
 
-1. [configs/apps.md](configs/apps.md)의 앱을 설치합니다. (Ghostty, VS Code, Rectangle 등)
+1. App Store에 로그인합니다. (KakaoTalk을 `mas`로 설치하므로 먼저 필요합니다)
 2. [Homebrew](https://brew.sh)를 설치합니다.
 3. 저장소를 받습니다.
 
@@ -15,13 +15,14 @@
    ```
 
 4. 설치 스크립트를 실행합니다.
-   Brewfile, 설정 파일, VS Code 확장, Java, 맥 설정을 한 번에 적용합니다. 기존 설정 파일은 덮어쓰되, 내용이 다르면 `.backup-날짜` 사본을 남깁니다.
+   Brewfile(CLI, 폰트, Java, 앱), 설정 파일, VS Code 확장, Java, 맥 설정을 한 번에 적용합니다. 기존 설정 파일은 덮어쓰되, 내용이 다르면 `.backup-날짜` 사본을 남깁니다.
 
    ```sh
    ~/Developer/Settings/configs/install.sh
    ```
 
-5. 직접 마무리합니다.
+5. [configs/apps.md](configs/apps.md)의 앱을 설치합니다. (Xcode, 직접 만든 앱)
+6. 직접 마무리합니다.
    - GitHub 로그인: `gh auth login` (SSH 선택)
    - 입력 소스에 한국어 2벌식 추가
    - 다시 로그인 (다크 모드 적용)
@@ -32,8 +33,8 @@
 | 경로 | 내용 |
 |---|---|
 | `configs/install.sh` | 설치 스크립트 |
-| `configs/Brewfile` | Homebrew로 설치하는 CLI, 폰트, Java, 앱 |
-| `configs/apps.md` | 직접 설치하는 앱 목록 |
+| `configs/Brewfile` | Homebrew로 설치하는 CLI, 폰트, Java, 앱, App Store 앱(mas) |
+| `configs/apps.md` | Homebrew에 없어 직접 설치하는 앱 (Xcode, 직접 만든 앱) |
 | `configs/macos/defaults.sh` | Dock, Finder, 트랙패드, 다크 모드, Rectangle |
 | `configs/zsh/.zshrc` | zsh (`awake` 포함) |
 | `configs/starship/starship.toml` | 프롬프트 |
