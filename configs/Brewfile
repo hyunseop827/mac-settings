@@ -17,6 +17,7 @@ brew "gh"
 brew "git"
 brew "gitleaks"
 brew "jenv"
+brew "mas"
 brew "shellcheck"
 
 # Node.js
@@ -26,6 +27,31 @@ brew "node@22", link: true
 cask "corretto@21"
 cask "corretto@25"
 
+# Development
+cask "ghostty"
+cask "visual-studio-code"
+cask "intellij-idea"
+cask "docker-desktop"
+
 # macOS utilities
 cask "pearcleaner"
 cask "unnaturalscrollwheels"
+cask "rectangle"
+cask "shottr"
+
+# General
+cask "google-chrome"
+cask "brave-browser"
+cask "microsoft-teams"
+cask "notion"
+cask "spotify"
+cask "claude"
+
+# Microsoft 365 (updated by Microsoft AutoUpdate, which the casks skip unless installed separately)
+cask "microsoft-word"
+cask "microsoft-excel"
+cask "microsoft-powerpoint"
+cask "microsoft-auto-update"
+
+# App Store (sign in to the App Store first)
+mas "KakaoTalk", id: 869223134
