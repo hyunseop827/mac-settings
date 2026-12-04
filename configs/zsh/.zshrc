@@ -1,11 +1,7 @@
 #Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
 
-# jEnv
-export PATH="$HOME/.jenv/bin:$PATH"
-eval "$(jenv init -)"
-
-# Zsh Utils 
+# Zsh Utils
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
