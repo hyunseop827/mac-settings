@@ -1,43 +1,44 @@
-#Homebrew
+# Homebrew
 export PATH="/opt/homebrew/bin:$PATH"
+typeset -U path PATH  # remove duplicate PATH entries
 
-# Zsh Utils
+# Autosuggestions and syntax highlighting
 source /opt/homebrew/share/zsh-autosuggestions/zsh-autosuggestions.zsh
 source /opt/homebrew/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
 
-# File Colors
+# Colored ls
 export CLICOLOR=1
 alias ls='ls -G'
 
-# Starship
+# Prompt
 eval "$(starship init zsh)"
 
-# Fastfetch - ricingggggg XD 
-if [[ $- == *i* ]] && command -v fastfetch >/dev/null 2>&1; then
+# System info on terminal start (only in a real interactive terminal)
+if [[ $- == *i* && -t 1 ]] && command -v fastfetch >/dev/null 2>&1; then
   fastfetch
 fi
 
-# Delete Duplicated PATHs
-typeset -U path PATH
-
-# pmset customised
-# Keep the Mac awake even with the lid closed or on battery.
-# Holds the terminal until it ends, then restores sleep.
-# Usage
-#   `awake` - last for 8hours (Ctrl+C to stop early)
-#   `awake 10` - last for 10hours
-#   `awake off` - restore sleep by hand (after a crash or kill -9)
+# awake: keep the Mac awake even with the lid closed or on battery, then restore sleep.
+#   awake        asks how many hours (Enter = 8), Ctrl+C to stop early
+#   awake 3      3 hours, no question
+#   awake off    restore sleep by hand (after a crash or kill -9)
+# Closed-lid sleep can only be disabled as root (pmset), and sudo must not ask for the
+# password again hours later when restoring, so the whole thing runs in one sudo call.
 awake() {
   if [[ $1 == off ]]; then
     sudo pmset -a disablesleep 0 && echo "Sleep restored."
     return
   fi
-  local h=${1:-8} s=s
+  local h=$1
+  if [[ -z $h ]]; then
+    read "h?How many hours? [8]: "
+    h=${h:-8}
+  fi
   if [[ $h != <1-> ]]; then
     echo "usage: awake [hours|off]" >&2
     return 1
   fi
-  [[ $h == 1 ]] && s=
+  local label="$h hour"; [[ $h == 1 ]] || label+=s
   sudo sh -c '
     trap "" PIPE TSTP
     trap : INT TERM HUP QUIT
@@ -49,6 +50,5 @@ awake() {
     trap "" INT TERM HUP QUIT
     { kill -9 $!; wait $!; } 2>/dev/null
     pmset -a disablesleep 0 && echo "Sleep restored."
-  ' sh $((h*3600)) "$h hour$s"
+  ' sh $((h*3600)) "$label"
 }
-export PATH="$HOME/.local/bin:$PATH"

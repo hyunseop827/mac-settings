@@ -13,7 +13,6 @@ brew "zsh-syntax-highlighting"
 brew "fastfetch"
 brew "gh"
 brew "git"
-brew "mas"
 
 # Development
 cask "ghostty"
@@ -30,6 +29,3 @@ cask "google-chrome"
 cask "notion"
 cask "spotify"
 cask "claude"
-
-# App Store (sign in to the App Store first)
-mas "KakaoTalk", id: 869223134

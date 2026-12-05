@@ -20,15 +20,9 @@ $rust\
 $golang\
 $nodejs\
 $bun\
-$php\
 $java\
-$kotlin\
-$haskell\
 $python\
-[](fg:blue bg:yellow)\
-$docker_context\
-$conda\
-[ ](fg:yellow)\
+[ ](fg:blue)\
 $cmd_duration\
 $line_break\
 $character"""
@@ -39,26 +33,7 @@ style = "bg:cyan fg:crust"
 format = '[ ]($style)'
 
 [os.symbols]
-Windows = ""
-Ubuntu = "󰕈"
-SUSE = ""
-Raspbian = "󰐿"
-Mint = "󰣭"
 Macos = ""
-Manjaro = ""
-Linux = "󰌽"
-Gentoo = "󰣨"
-Fedora = "󰣛"
-Alpine = ""
-Amazon = ""
-Android = ""
-AOSC = ""
-Arch = "󰣇"
-Artix = "󰣇"
-CentOS = ""
-Debian = "󰣚"
-Redhat = "󱄛"
-RedHatEnterprise = "󱄛"
 
 [username]
 show_always = true
@@ -129,23 +104,8 @@ symbol = ""
 style = "bg:blue fg:crust"
 format = '[[ $symbol( $version) ](fg:crust bg:blue)]($style)'
 
-[php]
-symbol = ""
-style = "bg:blue fg:crust"
-format = '[[ $symbol( $version) ](fg:crust bg:blue)]($style)'
-
 [java]
 symbol = " "
-style = "bg:blue fg:crust"
-format = '[[ $symbol( $version) ](fg:crust bg:blue)]($style)'
-
-[kotlin]
-symbol = ""
-style = "bg:blue fg:crust"
-format = '[[ $symbol( $version) ](fg:crust bg:blue)]($style)'
-
-[haskell]
-symbol = ""
 style = "bg:blue fg:crust"
 format = '[[ $symbol( $version) ](fg:crust bg:blue)]($style)'
 
@@ -153,23 +113,6 @@ format = '[[ $symbol( $version) ](fg:crust bg:blue)]($style)'
 symbol = ""
 style = "bg:blue fg:crust"
 format = '[[ $symbol( $version)(\(#$virtualenv\)) ](fg:crust bg:blue)]($style)'
-
-[docker_context]
-symbol = ""
-style = "bg:yellow fg:crust"
-format = '[[ $symbol( $context) ](fg:crust bg:yellow)]($style)'
-
-[conda]
-symbol = "  "
-style = "fg:crust bg:yellow"
-format = '[$symbol$environment ]($style)'
-ignore_base = false
-
-[time]
-disabled = true
-time_format = "%R"
-style = "bg:gray fg:text"
-format = '[[  $time ](fg:text bg:gray)]($style)'
 
 [line_break]
 disabled = true

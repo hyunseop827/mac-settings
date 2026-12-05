@@ -1,53 +1,75 @@
 #!/bin/zsh
-# 새 맥에서 Homebrew를 설치한 뒤 한 번 실행합니다: ~/Developer/Settings/configs/install.sh
-# Brewfile 설치, 설정 파일 복사(내용이 다른 기존 파일은 .backup-날짜 사본을 남김), VS Code 확장, 맥 설정까지 합니다.
-# 몇 번을 실행해도 결과는 같으니, 설정을 바꾼 뒤 다시 실행해도 됩니다.
-set -e
-cd "${0:A:h}"
+# Run once on a new Mac after installing Homebrew: ~/Developer/Settings/configs/install.sh
+#
+# Stage names are the file and folder names in this directory. With no argument every stage
+# runs in the order below; with a name (e.g. install.sh vscode) only that stage runs.
+# Each stage runs in a child process. A failure does not stop the rest; failed stages are
+# listed at the end. Safe to run again at any time.
+STAGES=(Brewfile zsh git vim starship fastfetch ghostty vscode)
 
-TOTAL=5
-step() { echo; echo "━━━ [$1/$TOTAL] $2"; }
+SELF=${0:A}
+cd "${SELF:h}"
+put() { mkdir -p "${2:h}" && cp "$1" "$2" && echo "  $2"; }
 
-step 1 "Homebrew 패키지 (Brewfile)"
-brew bundle install --file Brewfile --no-upgrade
-
-step 2 "설정 파일 복사"
-put() {
-  mkdir -p "${2:h}"
-  if [[ -f $2 ]] && ! cmp -s "$1" "$2"; then
-    local backup
-    backup="$2.backup-$(date +%Y%m%d%H%M%S)"
-    cp "$2" "$backup" && echo "  기존 파일 보관: $backup"
-  fi
-  cp "$1" "$2" && echo "  $2"
+stage_Brewfile() {
+  brew bundle install --file Brewfile --no-upgrade || true
+  # Homebrew font casks only drop files into ~/Library/Fonts, and macOS sometimes does not
+  # pick them up (then Ghostty falls back to the Korean font and renders wide cells).
+  # Register them with CoreText directly.
+  swift - <<'SWIFT' 2>/dev/null
+import CoreText
+import Foundation
+let dir = NSString(string: "~/Library/Fonts").expandingTildeInPath
+for f in (try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? [] where f.hasSuffix(".ttf") || f.hasSuffix(".otf") {
+  CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: dir + "/" + f) as CFURL, .user, nil)
 }
-put zsh/.zshrc "$HOME/.zshrc"
-put git/.gitconfig "$HOME/.gitconfig"
-put vim/.vimrc "$HOME/.vimrc"
-put starship/starship.toml "$HOME/.config/starship.toml"
-put fastfetch/config.jsonc "$HOME/.config/fastfetch/config.jsonc"
-# Ghostty는 확장자 없는 "config" 파일만 읽습니다 (config.ghostty는 무시됨).
-put ghostty/config.ghostty "$HOME/Library/Application Support/com.mitchellh.ghostty/config"
-put vscode/settings.json "$HOME/Library/Application Support/Code/User/settings.json"
-put claude/settings.json "$HOME/.claude/settings.json"
-
-step 3 "VS Code 확장"
-code=$(command -v code || echo "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code")
-if [[ -x $code ]]; then
+SWIFT
+  if ! brew bundle check --file Brewfile --no-upgrade >/dev/null 2>&1; then
+    echo "  Not installed:"; brew bundle check --file Brewfile --no-upgrade --verbose 2>&1 | grep '→' | sed 's/^/    /'
+    return 1
+  fi
+}
+stage_zsh()       { put zsh/.zshrc "$HOME/.zshrc"; }
+stage_git()       { put git/.gitconfig "$HOME/.gitconfig"; }
+stage_vim()       { put vim/.vimrc "$HOME/.vimrc"; }
+stage_starship()  { put starship/starship.toml "$HOME/.config/starship.toml"; }
+stage_fastfetch() { put fastfetch/config.jsonc "$HOME/.config/fastfetch/config.jsonc"; }
+# Ghostty only reads a file named "config" with no extension (config.ghostty is ignored).
+stage_ghostty()   { put ghostty/config.ghostty "$HOME/Library/Application Support/com.mitchellh.ghostty/config"; }
+stage_vscode() {
+  put vscode/settings.json "$HOME/Library/Application Support/Code/User/settings.json"
+  local code; code=$(command -v code || echo "/Applications/Visual Studio Code.app/Contents/Resources/app/bin/code")
+  [[ -x $code ]] || { echo "  VS Code not found (run the Brewfile stage first)"; return 1; }
+  local failed=0
   while read -r ext; do
     [[ -z $ext ]] && continue
-    "$code" --install-extension "$ext" >/dev/null && echo "  $ext"
+    "$code" --install-extension "$ext" >/dev/null 2>&1 && echo "  $ext" || { echo "  Failed: $ext"; failed=1; }
   done < vscode/extensions.txt
-else
-  echo "  VS Code가 없어 건너뜀 (brew bundle이 visual-studio-code를 설치했는지 확인한 뒤 다시 실행)"
+  return $failed
+}
+
+# ── One stage (child) ──
+if [[ -n $1 ]]; then
+  (( ${STAGES[(Ie)$1]} )) || { echo "usage: install.sh [${(j:|:)STAGES}]" >&2; exit 2; }
+  stage_$1
+  exit
 fi
 
-step 4 "맥 설정 (Dock, Finder, 트랙패드, 다크 모드, Rectangle)"
-zsh macos/defaults.sh
+# ── All stages (parent) ──
+command -v brew >/dev/null || { echo "Homebrew not found. Install it from https://brew.sh and run again."; exit 1; }
+failed=()
+for s in $STAGES; do
+  echo; echo "━━━ $s"
+  zsh "$SELF" "$s" || failed+=($s)
+done
 
-step 5 "확인"
-brew bundle check --file Brewfile >/dev/null && echo "  Brewfile: 모두 설치됨" || echo "  Brewfile: 일부 누락 (brew bundle check --file Brewfile 로 확인)"
-[[ -f "$HOME/Library/Application Support/com.mitchellh.ghostty/config" ]] && echo "  Ghostty 설정: 적용됨"
-
+echo; echo "━━━ Result"
+if (( ${#failed} )); then
+  echo "  Failed: ${failed[*]}"
+  echo "  Fix the cause shown above, then rerun just that stage:"
+  for s in $failed; do echo "    $SELF $s"; done
+else
+  echo "  All done"
+fi
 echo
-echo "끝. 새 터미널을 열면 적용됩니다. Ghostty는 재시작하면 테마가 바뀝니다. 다크 모드는 다시 로그인하면 적용됩니다."
+echo "Manual steps: gh auth login, quit and reopen Ghostty (font and theme), macOS settings in System Settings"
