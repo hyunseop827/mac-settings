@@ -13,17 +13,11 @@ put() { mkdir -p "${2:h}" && cp "$1" "$2" && echo "  $2"; }
 
 stage_Brewfile() {
   brew bundle install --file Brewfile --no-upgrade || true
-  # Homebrew font casks only drop files into ~/Library/Fonts, and macOS sometimes does not
-  # pick them up (then Ghostty falls back to the Korean font and renders wide cells).
-  # Register them with CoreText directly.
-  swift - <<'SWIFT' 2>/dev/null
-import CoreText
-import Foundation
-let dir = NSString(string: "~/Library/Fonts").expandingTildeInPath
-for f in (try? FileManager.default.contentsOfDirectory(atPath: dir)) ?? [] where f.hasSuffix(".ttf") || f.hasSuffix(".otf") {
-  CTFontManagerRegisterFontsForURL(URL(fileURLWithPath: dir + "/" + f) as CFURL, .user, nil)
-}
-SWIFT
+  # fontd builds its user font database at first login, before ~/Library/Fonts exists.
+  # Fonts that Homebrew drops there afterwards are never picked up (Ghostty falls back to
+  # the Korean font and renders wide cells; Font Book does not list them). Rebuild it.
+  atsutil databases -removeUser >/dev/null 2>&1
+  killall fontd 2>/dev/null; sleep 3
   if ! brew bundle check --file Brewfile --no-upgrade >/dev/null 2>&1; then
     echo "  Not installed:"; brew bundle check --file Brewfile --no-upgrade --verbose 2>&1 | grep '→' | sed 's/^/    /'
     return 1
