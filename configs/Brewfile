@@ -15,6 +15,7 @@ brew "gh"
 brew "git"
 
 # Development
+brew "node"
 cask "ghostty"
 cask "visual-studio-code"
 cask "claude-code"
