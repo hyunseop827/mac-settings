@@ -124,8 +124,6 @@ show_milliseconds = true
 format = " in $duration "
 style = "fg:gray"
 disabled = false
-show_notifications = true
-min_time_to_notify = 45000
 
 [palettes.neon_void]
 crust = "#050609"

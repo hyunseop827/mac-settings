@@ -17,6 +17,8 @@ brew "git"
 # Development
 cask "ghostty"
 cask "visual-studio-code"
+cask "claude-code"
+cask "codex"
 
 # macOS utilities
 cask "pearcleaner"
@@ -29,3 +31,4 @@ cask "google-chrome"
 cask "notion"
 cask "spotify"
 cask "claude"
+cask "chatgpt"

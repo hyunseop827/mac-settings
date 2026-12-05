@@ -26,3 +26,7 @@ palette = 12=#7bbcff
 palette = 13=#df9cff
 palette = 14=#6ffff1
 palette = 15=#ffffff
+# Notify when a command that ran 45s+ finishes while this window is not focused
+notify-on-command-finish = unfocused
+notify-on-command-finish-after = 45s
+notify-on-command-finish-action = notify
