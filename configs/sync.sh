@@ -23,6 +23,7 @@ pull "$HOME/.gitconfig" git/.gitconfig
 pull "$HOME/.vimrc" vim/.vimrc
 pull "$HOME/.config/starship.toml" starship/starship.toml
 pull "$HOME/.config/fastfetch/config.jsonc" fastfetch/config.jsonc
+pull "$HOME/.config/fetch/config" fetch/config
 pull "$HOME/Library/Application Support/com.mitchellh.ghostty/config" ghostty/config.ghostty
 pull "$HOME/Library/Application Support/Code/User/settings.json" vscode/settings.json
 

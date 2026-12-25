@@ -11,14 +11,19 @@ brew "zsh-syntax-highlighting"
 
 # CLI tools
 brew "fastfetch"
+tap "areofyl/fetch"
+brew "areofyl/fetch/fetch-git", args: ["HEAD"], trusted: true
 brew "gh"
 brew "git"
 
 # Development
 brew "node"
+brew "go"
+brew "actionlint"
 cask "ghostty"
 cask "visual-studio-code"
 cask "claude-code"
+cask "claude-duet"
 cask "codex"
 
 # macOS utilities

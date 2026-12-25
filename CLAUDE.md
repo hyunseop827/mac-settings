@@ -5,7 +5,7 @@
 ## 구조
 
 - `configs/Brewfile` — 설치할 모든 패키지. `# 주석`으로 분류(Terminal, Fonts, Shell helpers, CLI tools, Development, macOS utilities, General)를 유지합니다.
-- `configs/install.sh` — 저장소 → 맥. 단계 이름은 `configs/` 안의 파일·폴더 이름(Brewfile, zsh, git, vim, starship, fastfetch, ghostty, vscode)과 같습니다. 인자 없이 전부, `install.sh vscode`처럼 하나만. 각 단계는 자식 프로세스로 돌고 실패해도 끝까지 간 뒤 안 된 단계를 모아 보여줍니다. 백업 없이 덮어씁니다.
+- `configs/install.sh` — 저장소 → 맥. 단계 이름은 `configs/` 안의 파일·폴더 이름(Brewfile, zsh, git, vim, starship, fastfetch, fetch, ghostty, vscode)과 같습니다. 인자 없이 전부, `install.sh vscode`처럼 하나만. 각 단계는 자식 프로세스로 돌고 실패해도 끝까지 간 뒤 안 된 단계를 모아 보여줍니다. 백업 없이 덮어씁니다.
 - `configs/sync.sh` — 맥 → 저장소. 설정 파일을 가져오고 Brewfile과 실제 설치 차이를 보여줍니다. Brewfile은 고치지 않습니다.
 - `configs/<도구>/` — 각 도구의 설정 파일 원본. 복사 위치는 `install.sh`의 `put` 줄이 정답입니다.
 

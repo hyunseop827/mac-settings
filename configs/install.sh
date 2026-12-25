@@ -5,7 +5,7 @@
 # runs in the order below; with a name (e.g. install.sh vscode) only that stage runs.
 # Each stage runs in a child process. A failure does not stop the rest; failed stages are
 # listed at the end. Safe to run again at any time.
-STAGES=(Brewfile zsh git vim starship fastfetch ghostty vscode)
+STAGES=(Brewfile zsh git vim starship fastfetch fetch ghostty vscode)
 
 SELF=${0:A}
 cd "${SELF:h}"
@@ -28,6 +28,7 @@ stage_git()       { put git/.gitconfig "$HOME/.gitconfig"; }
 stage_vim()       { put vim/.vimrc "$HOME/.vimrc"; }
 stage_starship()  { put starship/starship.toml "$HOME/.config/starship.toml"; }
 stage_fastfetch() { put fastfetch/config.jsonc "$HOME/.config/fastfetch/config.jsonc"; }
+stage_fetch()     { put fetch/config "$HOME/.config/fetch/config"; }
 # Ghostty only reads a file named "config" with no extension (config.ghostty is ignored).
 stage_ghostty()   { put ghostty/config.ghostty "$HOME/Library/Application Support/com.mitchellh.ghostty/config"; }
 stage_vscode() {

@@ -67,6 +67,6 @@
 | `configs/Brewfile` | 설치할 프로그램 |
 | `configs/install.sh` | 저장소 → 맥 |
 | `configs/sync.sh` | 맥 → 저장소 |
-| `configs/zsh` `starship` `ghostty` `fastfetch` | 터미널 (`awake`: 시간 물어봄, `awake 3`: 바로 3시간 안 잠) |
+| `configs/zsh` `starship` `ghostty` `fastfetch` `fetch` | 터미널 (`awake`: 시간 물어봄, `awake 3`: 바로 3시간 안 잠) |
 | `configs/vim` `vscode` `git` | 에디터, git |
 | `images/` | 스크린샷, 배경화면 |

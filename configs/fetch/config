@@ -1,0 +1,26 @@
+os
+host
+kernel
+uptime
+packages
+shell
+display
+wm
+theme
+terminal
+custom_Font=JetBrainsMonoNL Nerd Font Mono 14 + Apple SD Gothic Neo
+cpu
+gpu
+memory
+disk
+battery
+locale
+---
+colors
+
+label_color=cyan
+separator=─
+spin=xz
+speed=1.2
+size=1.3
+light=bottom-right
