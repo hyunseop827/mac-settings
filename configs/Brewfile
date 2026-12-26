@@ -15,6 +15,7 @@ tap "areofyl/fetch"
 brew "areofyl/fetch/fetch-git", args: ["HEAD"], trusted: true
 brew "gh"
 brew "git"
+brew "btop"
 
 # Development
 brew "node"
@@ -38,3 +39,4 @@ cask "notion"
 cask "spotify"
 cask "claude"
 cask "chatgpt"
+cask "brave-browser"
